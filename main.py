@@ -1,33 +1,33 @@
-"""Entry for make.fun's One Line: The Fridge at Midnight bounty.
+"""make.fun entry for One Line: The Fridge at Midnight.
 
-Writes one original sentence about opening the fridge at midnight to entry.txt.
+Writes one original midnight-fridge sentence to entry.txt on every run.
 """
 
 import os
 from pathlib import Path
 
-ENTRY = (
+LINE = (
     "Opening the fridge at midnight makes you the main character for as long as the light is on; "
     "then the door closes and you're just a person eating handfuls of shredded cheese in the dark."
 )
+OUTPUT_FILE = "entry.txt"
 
-OUTPUT_NAME = "entry.txt"
 
-
-def output_dir() -> Path:
-    """Use the grader's output directory, with a local fallback for manual runs."""
-    configured = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if configured:
-        return Path(configured)
-    if Path("/bot").is_dir() or Path("/output").is_dir():
+def resolve_output_dir() -> Path:
+    """Return the grader's output directory, or ./output when run by hand."""
+    override = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if override:
+        return Path(override)
+    if Path("/output").is_dir():
         return Path("/output")
     return Path(__file__).resolve().parent / "output"
 
 
 def main() -> None:
-    target = output_dir()
-    target.mkdir(parents=True, exist_ok=True)
-    (target / OUTPUT_NAME).write_text(ENTRY + "\n", encoding="utf-8", newline="\n")
+    destination = resolve_output_dir()
+    destination.mkdir(parents=True, exist_ok=True)
+    text = LINE + "\n"
+    (destination / OUTPUT_FILE).write_text(text, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
